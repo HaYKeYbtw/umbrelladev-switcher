@@ -87,7 +87,7 @@ function Write-UpdaterSignature {
   }
 
   $keyPath = Join-Path ([System.IO.Path]::GetTempPath()) 'tcno-updater-key'
-  $sigPath = Join-Path $root 'bin\TcNo-Acc-Switcher.exe.sig'
+  $sigPath = Join-Path $root 'bin\UMBRELLADEV.exe.sig'
   $keyMaterial = $env:UPDATER_KEY.Trim().Trim('"').Trim("'")
 
   try {
@@ -127,7 +127,7 @@ function New-InstallerPackage {
 
   $binDir = Join-Path $root 'bin'
   New-Item -ItemType Directory -Force -Path $binDir | Out-Null
-  $exePath = Join-Path $binDir 'TcNo-Acc-Switcher.exe'
+  $exePath = Join-Path $binDir 'UMBRELLADEV.exe'
   Copy-Item -Force $SourceExePath $exePath
 
   Write-UpdaterSignature -ExePath $exePath
@@ -147,7 +147,7 @@ function New-InstallerPackage {
     throw "WebView2 bootstrapper was not created at $bootstrapper"
   }
 
-  $archivePath = Join-Path $binDir 'TcNo-Acc-Switcher.7z'
+  $archivePath = Join-Path $binDir 'UMBRELLADEV.7z'
   $stageDir = Join-Path ([System.IO.Path]::GetTempPath()) 'tcno-installer-stage'
   Remove-Item -Recurse -Force $stageDir -ErrorAction SilentlyContinue
   New-Item -ItemType Directory -Force -Path $stageDir | Out-Null
@@ -165,8 +165,8 @@ function New-InstallerPackage {
 
   $shaOut = Join-Path $binDir 'SHA256SUMS'
   @(
-    "$((Get-FileHash $exePath -Algorithm SHA256).Hash.ToLower())  TcNo-Acc-Switcher.exe",
-    "$((Get-FileHash $archivePath -Algorithm SHA256).Hash.ToLower())  TcNo-Acc-Switcher.7z"
+    "$((Get-FileHash $exePath -Algorithm SHA256).Hash.ToLower())  UMBRELLADEV.exe",
+    "$((Get-FileHash $archivePath -Algorithm SHA256).Hash.ToLower())  UMBRELLADEV.7z"
   ) | Out-File -Encoding ascii $shaOut
   Write-Host "SHA256SUMS generated at $shaOut."
 
@@ -196,9 +196,9 @@ function Test-ReleaseArtifacts {
 
   $required = @(
     $InstallerPath,
-    (Join-Path $root 'bin\TcNo-Acc-Switcher.exe'),
-    (Join-Path $root 'bin\TcNo-Acc-Switcher.exe.sig'),
-    (Join-Path $root 'bin\TcNo-Acc-Switcher.7z'),
+    (Join-Path $root 'bin\UMBRELLADEV.exe'),
+    (Join-Path $root 'bin\UMBRELLADEV.exe.sig'),
+    (Join-Path $root 'bin\UMBRELLADEV.7z'),
     (Join-Path $root 'bin\SHA256SUMS')
   )
 

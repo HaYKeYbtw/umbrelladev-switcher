@@ -273,6 +273,48 @@ async function importedAccountSummary(
   return `${heading}<br>${uniqueLabels.map(escapeHtml).join("<br>")}<br><br>`;
 }
 
+// runNfaImport adds an account from a refresh token alone (non-full-access).
+// It mirrors runImport's vault unlock/init flow, then stores a login-only record.
+export async function runNfaImport(): Promise<void> {
+  const refreshToken = (await openPrompt({
+    title: "Import NFA account",
+    body: "Paste the Steam refresh token (JWT) for the account to add.",
+    inputType: "text",
+    positiveLabel: tr("SteamGuard_Import_Title"),
+    negativeLabel: tr("SteamGuard_Cancel"),
+  }) ?? "").trim();
+  if (!refreshToken) return;
+
+  const status = await SteamGuardService.GetSettingsStatus();
+  let password = "";
+  let rememberForSession = status.rememberPasswordForSession;
+  if (status.vaultConfigured) {
+    if (!status.unlocked) {
+      const unlock = await promptExistingVaultPassword();
+      if (!unlock) return;
+      password = unlock.password;
+      rememberForSession ||= unlock.rememberForSession;
+    }
+  } else {
+    password = (await promptNewVaultPassword()) ?? "";
+    if (!password) return;
+  }
+
+  try {
+    if (!status.vaultConfigured) {
+      await SteamGuardService.Initialize(password, "");
+    } else {
+      await SteamGuardService.SetFeatureEnabled(true);
+    }
+    const result = await SteamGuardService.ImportNfaToken(refreshToken, password, rememberForSession);
+    pushToast({ type: "success", title: "NFA", message: "Imported account " + (result.steamId64 ?? "") });
+  } catch (error) {
+    pushToast({ type: "error", title: "NFA", message: error instanceof Error ? error.message : String(error ?? "") });
+  } finally {
+    password = "";
+  }
+}
+
 export async function runImport(initialPaths?: string[]): Promise<void> {
   const paths = initialPaths?.filter(Boolean) ?? await SteamGuardService.PickMaFiles();
   if (paths.length === 0) return;
@@ -1362,6 +1404,18 @@ export const controller: SteamGuardModalController = {
     }
     await runImport(paths);
   },
+	shareNfaToken: (accountId, capability) =>
+		SteamGuardService.ShareNfaToken(accountId, capability)
+			.then((r) => ({ loginCookie: r.loginCookie ?? "", expiresUnix: r.expiresUnix ?? 0 })),
+	breakNfaTokens: (accountId, capability) =>
+		SteamGuardService.BreakNfaTokens(accountId, capability)
+			.then((r) => ({ capabilityRefreshRequired: r.capabilityRefreshRequired === true })),
+	exportNfaToken: (accountId, capability) =>
+		SteamGuardService.ExportNfaToken(accountId, capability),
+	async importNfaToken() {
+		dismissSteamGuardModal();
+		await runNfaImport();
+	},
 	exportMaFile: (accountId, capability, password, maFilePassword) =>
 		SteamGuardService.ExportMaFile(accountId, password, maFilePassword, false, capability)
 			.then((result) => ({

@@ -10,13 +10,13 @@ import (
 func TestGitHubAssetMatcher_explicitWindowsExe(t *testing.T) {
 	assets := []github.ReleaseAsset{
 		{Name: "TcNo-Acc-Switcher.7z"},
-		{Name: "TcNo-Acc-Switcher.exe.sig"},
-		{Name: "TcNo-Acc-Switcher.exe"},
+		{Name: "UMBRELLADEV.exe.sig"},
+		{Name: "UMBRELLADEV.exe"},
 		{Name: "TcNo.Account.Switcher.-.Installer.exe"},
 	}
 	req := updater.CheckRequest{Platform: "windows", Arch: "amd64"}
 	if got := GitHubAssetMatcher(req, assets); got != 2 {
-		t.Fatalf("got index %d, want 2 (TcNo-Acc-Switcher.exe)", got)
+		t.Fatalf("got index %d, want 2 (UMBRELLADEV.exe)", got)
 	}
 }
 
@@ -39,7 +39,7 @@ func TestGitHubAssetMatcher_unknownPlatform(t *testing.T) {
 }
 
 func TestGitHubAssetMatcher_unmappedPlatformNoDefault(t *testing.T) {
-	assets := []github.ReleaseAsset{{Name: "TcNo-Acc-Switcher.exe"}}
+	assets := []github.ReleaseAsset{{Name: "UMBRELLADEV.exe"}}
 	req := updater.CheckRequest{Platform: "linux", Arch: "arm64"}
 	if got := GitHubAssetMatcher(req, assets); got != -1 {
 		t.Fatalf("got index %d, want -1", got)

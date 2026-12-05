@@ -196,14 +196,14 @@ jobs:
           Push-Location build
           wails3 generate syso -arch amd64 -icon windows/icon.ico -manifest windows/wails.exe.manifest -info windows/info.json -out ..\wails_windows_amd64.syso
           Pop-Location
-          go build -tags production,devtools -trimpath -buildvcs=false -ldflags="-w -s -H windowsgui" -o bin\TcNo-Acc-Switcher.exe
+          go build -tags production,devtools -trimpath -buildvcs=false -ldflags="-w -s -H windowsgui" -o bin\UMBRELLADEV.exe
           Remove-Item -Force *.syso
 
       - name: Upload unsigned executable for SignPath
         id: upload-unsigned-exe
         uses: actions/upload-artifact@v7
         with:
-          path: bin/TcNo-Acc-Switcher.exe
+          path: bin/UMBRELLADEV.exe
           archive: false
           if-no-files-found: error
           retention-days: 7
@@ -213,7 +213,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path signed-exe | Out-Null
-          Copy-Item -Force bin\TcNo-Acc-Switcher.exe signed-exe\TcNo-Acc-Switcher.exe
+          Copy-Item -Force bin\UMBRELLADEV.exe signed-exe\UMBRELLADEV.exe
 
       - name: Sign executable with SignPath
         id: sign-exe
@@ -234,7 +234,7 @@ jobs:
         shell: pwsh
         env:
           UPDATER_KEY: ${{ secrets.UPDATER_KEY }}
-        run: .\other\github-release.ps1 -Step PackageInstaller -SignedExePath "$env:GITHUB_WORKSPACE\signed-exe\TcNo-Acc-Switcher.exe"
+        run: .\other\github-release.ps1 -Step PackageInstaller -SignedExePath "$env:GITHUB_WORKSPACE\signed-exe\UMBRELLADEV.exe"
 
       - name: Upload unsigned installer for SignPath
         id: upload-unsigned-installer
@@ -281,7 +281,7 @@ jobs:
           fail_on_unmatched_files: true
           files: |
             signed-installer/UMBRELLADEV Installer.exe
-            bin/TcNo-Acc-Switcher.exe
-            bin/TcNo-Acc-Switcher.exe.sig
-            bin/TcNo-Acc-Switcher.7z
+            bin/UMBRELLADEV.exe
+            bin/UMBRELLADEV.exe.sig
+            bin/UMBRELLADEV.7z
             bin/SHA256SUMS

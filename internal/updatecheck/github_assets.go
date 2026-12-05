@@ -9,7 +9,7 @@ import (
 
 // Updater release asset basenames on GitHub, keyed by GOOS/GOARCH.
 var updaterReleaseAssets = map[string]string{
-	"windows/amd64": "TcNo-Acc-Switcher.exe",
+	"windows/amd64": "UMBRELLADEV.exe",
 	// "darwin/arm64":  "TcNo-Acc-Switcher-macos-universal.zip",
 	// "darwin/amd64":  "TcNo-Acc-Switcher-macos-universal.zip",
 	// "linux/amd64":   "TcNo-Acc-Switcher-linux-amd64.tar.gz",

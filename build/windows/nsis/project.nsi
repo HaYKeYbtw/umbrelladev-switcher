@@ -12,7 +12,7 @@
 !endif
 
 !ifndef INSTALLER_7Z
-  !define INSTALLER_7Z "..\..\..\bin\TcNo-Acc-Switcher.7z"
+  !define INSTALLER_7Z "..\..\..\bin\UMBRELLADEV.7z"
 !endif
 !ifndef OPEN_SOURCE_LICENSES_TXT
   !define OPEN_SOURCE_LICENSES_TXT "..\..\..\OPEN_SOURCE_LICENSES.txt"
@@ -31,7 +31,7 @@
 ;Variables
 
 !define APP_NAME "UMBRELLADEV"
-!define PRODUCT_EXECUTABLE "TcNo-Acc-Switcher.exe"
+!define PRODUCT_EXECUTABLE "UMBRELLADEV.exe"
 !define LNK_NAME "UMBRELLADEV.lnk"
 !define COMP_NAME "haykeybtw"
 !define WEB_SITE "https://github.com/haykeybtw/umbrelladev-switcher"
@@ -365,8 +365,8 @@ Section "Main files" InstSec
   SetDetailsPrint listonly
   File "${INSTALLER_7Z}"
   SetCompress auto
-  Nsis7z::ExtractWithDetails "$INSTDIR\TcNo-Acc-Switcher.7z" "Decompressing %s..."
-  Delete "$OUTDIR\TcNo-Acc-Switcher.7z"
+  Nsis7z::ExtractWithDetails "$INSTDIR\UMBRELLADEV.7z" "Decompressing %s..."
+  Delete "$OUTDIR\UMBRELLADEV.7z"
   File "/oname=OPEN_SOURCE_LICENSES.txt" "${OPEN_SOURCE_LICENSES_TXT}"
 
   ;Store installation folder

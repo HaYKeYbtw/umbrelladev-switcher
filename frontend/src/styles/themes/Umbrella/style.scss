@@ -275,21 +275,34 @@ $bar: ":is(.headerbar, .modal-headerbar, .app-lock-headerbar)";
   margin: 0;
   width: 100%;
   border: 0;
-  /* 3px accent stripe that scrolls like the menu's, over the title bar colour */
-  background:
-    linear-gradient(90deg,
-      hsl(var(--accentHS), calc(var(--accentL) * 0.45)),
-      var(--accent) 33.3%,
-      var(--accent-text-bright) 66.6%,
-      hsl(var(--accentHS), calc(var(--accentL) * 0.45))) repeat-x 0 0 / 100vw 3px,
-    $titlebar;
-  animation: umbrella-stripe 4s linear infinite;
+  background: $titlebar;
   box-shadow: inset 0 -1px 0 $tbar-sep;
   color: $tab-off;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
   text-shadow: none;
+}
+
+/* 3px accent stripe painted ABOVE the tabs and buttons, so a tab's or a
+   window button's hover background can never cover it. pointer-events:none
+   keeps the drag region and the controls underneath fully clickable. */
+#{$bar}::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 30;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,
+      hsl(var(--accentHS), calc(var(--accentL) * 0.45)),
+      var(--accent) 33.3%,
+      var(--accent-text-bright) 66.6%,
+      hsl(var(--accentHS), calc(var(--accentL) * 0.45))) repeat-x 0 0 / 100vw 3px;
+  animation: umbrella-stripe 4s linear infinite;
 }
 
 .title-drag, #window-title, #window-title-modal, .modal-title-drag {
@@ -380,6 +393,12 @@ button:hover, .button:hover {
   background: $btn-hover !important;
   color: $text;
   filter: none;
+}
+/* Title-bar tabs are not panel buttons: on hover they only shift text colour
+   (ev4 style), never take the grey wash above, which would also sit over the
+   accent stripe area. */
+#{$bar} .umb-tab:hover, #{$bar} .umb-tab:focus, #{$bar} .umb-tab.is-active {
+  background: transparent !important;
 }
 button:active, button:target, .button:active, .button:target, .show > .dropdown-toggle {
   background: #0c0c0c !important;

@@ -50,7 +50,7 @@ func TestSignedProviderAttachesSignature(t *testing.T) {
 	srv = httptest.NewTestServer(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/repos/owner/repo/releases/tags/v1.2.3":
-			fmt.Fprintf(w, `{"assets":[{"name":"TcNo-Acc-Switcher.exe.sig","browser_download_url":"%s/sig"}]}`, srv.URL)
+			fmt.Fprintf(w, `{"assets":[{"name":"UMBRELLADEV.exe.sig","browser_download_url":"%s/sig"}]}`, srv.URL)
 		case "/sig":
 			fmt.Fprintln(w, base64.StdEncoding.EncodeToString(sig))
 		default:
@@ -80,7 +80,7 @@ func TestSignedProviderFailsClosedWithoutSignature(t *testing.T) {
 			http.Error(w, "rate limited", http.StatusForbidden)
 		},
 		"no sig asset": func(w http.ResponseWriter, r *http.Request) {
-			fmt.Fprint(w, `{"assets":[{"name":"TcNo-Acc-Switcher.exe","browser_download_url":"https://example.invalid/exe"}]}`)
+			fmt.Fprint(w, `{"assets":[{"name":"UMBRELLADEV.exe","browser_download_url":"https://example.invalid/exe"}]}`)
 		},
 	}
 	for name, handler := range cases {
@@ -114,7 +114,7 @@ func TestSignedProviderPicksTheSignatureForItsOwnArtifact(t *testing.T) {
 		switch r.URL.Path {
 		case "/repos/owner/repo/releases/tags/v1.2.3":
 			fmt.Fprintf(w, `{"assets":[
-				{"name":"TcNo-Acc-Switcher.exe.sig","browser_download_url":"%s/windows"},
+				{"name":"UMBRELLADEV.exe.sig","browser_download_url":"%s/windows"},
 				{"name":"TcNo-Acc-Switcher-linux-amd64.tar.gz.sig","browser_download_url":"%s/linux"}
 			]}`, srv.URL, srv.URL)
 		case "/linux":

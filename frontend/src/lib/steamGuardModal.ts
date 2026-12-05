@@ -191,6 +191,15 @@ export type SteamMaFileExportResult = {
   manifestSkipped: boolean;
 };
 
+export type SteamNfaShareResult = {
+  loginCookie: string;
+  expiresUnix: number;
+};
+
+export type SteamNfaBreakResult = {
+  capabilityRefreshRequired: boolean;
+};
+
 export type SteamCredentialResult = {
 	handle: string;
 	state: string;
@@ -493,6 +502,15 @@ export type SteamGuardModalController = {
   importMaFile?: (accountId?: string) => Promise<void>;
   /** Imports every .maFile in a Steam Desktop Authenticator maFiles folder. */
   importMaFilesFolder?: () => Promise<void>;
+  /** NFA (non-full-access) account sharing — login-only accounts only. */
+  /** Mints a temporary web login cookie to hand a friend. Returns the cookie value. */
+  shareNfaToken?: (accountId: string, capability: string) => Promise<SteamNfaShareResult>;
+  /** Rotates the refresh token, revoking every cookie shared earlier. */
+  breakNfaTokens?: (accountId: string, capability: string) => Promise<SteamNfaBreakResult>;
+  /** Returns the account's refresh token for a full hand-over. */
+  exportNfaToken?: (accountId: string, capability: string) => Promise<string>;
+  /** Adds an account from a refresh token alone. Drives its own prompts. */
+  importNfaToken?: () => Promise<void>;
 	  resumeSteamGuardEnrollment?: (accountId: string, capability: string) => Promise<SteamEnrollmentStatus>;
 	  revealSteamGuardRevocationCode?: (accountId: string, capability: string) => Promise<SteamRevocationView>;
 	  acknowledgeSteamGuardRevocationCode?: (

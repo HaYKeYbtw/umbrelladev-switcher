@@ -13,7 +13,7 @@ import (
 // SelfShortcutAppName is what the entry is called in Steam. It is also half of
 // how a later run recognises its own entry, so changing it strands the one
 // already in a user's library.
-const SelfShortcutAppName = "TcNo Account Switcher"
+const SelfShortcutAppName = "UMBRELLADEV"
 
 // selfBinaryPrefix matches every name the app ships under: TcNo-Acc-Switcher.exe
 // on Windows, tcno-acc-switcher from the deb/rpm/AUR packages, and
@@ -165,7 +165,10 @@ func isSelfBinaryPath(p string) bool {
 	if i := strings.LastIndexAny(base, `/\`); i >= 0 {
 		base = base[i+1:]
 	}
-	return strings.HasPrefix(base, selfBinaryPrefix)
+	// The Windows build ships as UMBRELLADEV.exe; the Linux packages keep the
+	// selfBinaryPrefix name. Recognise either so the app updates its own Steam
+	// entry instead of adding a duplicate.
+	return strings.HasPrefix(base, selfBinaryPrefix) || strings.HasPrefix(base, "umbrelladev")
 }
 
 func quotePath(p string) string { return `"` + p + `"` }

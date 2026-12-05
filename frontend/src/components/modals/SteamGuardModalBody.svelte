@@ -47,6 +47,7 @@
 	  import { dismissModal, setModalBusy } from "../../stores/modal";
 	  import { passwordPolicyMessage, validateNewPassword } from "../../lib/passwordPolicy";
 	  import { pushToast } from "../../stores/toast";
+  import { copyText } from "../../lib/clipboard";
 	  import { formatToastWithError, formatUnknownError } from "../../lib/formatWailsError";
 	  import { requestModalAutoFit } from "../../lib/modalFrame";
 	  import { controllerSpatialNavigation } from "../../lib/actions/controllerSpatialNavigation";
@@ -171,6 +172,7 @@
 	$: canBrowse = sessionVerdict === "valid";
 	/** Second click of the inline Remove confirmation; reset on every transition. */
 	let removeConfirming = false;
+	let nfaBreakConfirming = false;
 	let sessionCheckedAccount = "";
 	let authPollTimer: ReturnType<typeof setTimeout> | undefined;
 	/** Seconds the success screen shows before returning to the account's code. */
@@ -1331,6 +1333,58 @@
 	 * session Steam will no longer accept falls back to the credential form, and
 	 * that is the same form the ordinary add flow uses, with the name filled in.
 	 */
+	async function shareNfa(): Promise<void> {
+		if (state.screen !== "login-only" || busy || !controller.shareNfaToken) return;
+		const account = state.account;
+		busy = true;
+		inlineError = "";
+		try {
+			const share = controller.shareNfaToken;
+			const result = await withCapability(account, (capability) => share(account.id, capability));
+			await copyText(result.loginCookie);
+			pushToast({ type: "success", message: "Login cookie copied. It expires on its own; use \u201cBreak\u201d to revoke it now." });
+		} catch (error) {
+			inlineError = withFailureReason("NFA action failed.", error);
+		} finally {
+			busy = false;
+		}
+	}
+
+	async function exportNfa(): Promise<void> {
+		if (state.screen !== "login-only" || busy || !controller.exportNfaToken) return;
+		const account = state.account;
+		busy = true;
+		inlineError = "";
+		try {
+			const exportToken = controller.exportNfaToken;
+			const refreshToken = await withCapability(account, (capability) => exportToken(account.id, capability));
+			await copyText(refreshToken);
+			pushToast({ type: "success", message: "Refresh token copied. Anyone with it has full NFA access until you break it." });
+		} catch (error) {
+			inlineError = withFailureReason("NFA action failed.", error);
+		} finally {
+			busy = false;
+		}
+	}
+
+	async function breakNfa(): Promise<void> {
+		if (state.screen !== "login-only" || busy || !controller.breakNfaTokens) return;
+		const account = state.account;
+		busy = true;
+		inlineError = "";
+		try {
+			const breakTokens = controller.breakNfaTokens;
+			const result = await withCapability(account, (capability) => breakTokens(account.id, capability));
+			await refreshCapabilityIfRequired(account, result?.capabilityRefreshRequired === true);
+			nfaBreakConfirming = false;
+			pushToast({ type: "success", message: "Tokens rotated. Any shared login cookie or refresh token is now dead." });
+		} catch (error) {
+			inlineError = withFailureReason("NFA action failed.", error);
+		} finally {
+			busy = false;
+		}
+	}
+
 	async function promoteLoginOnly(): Promise<void> {
 		if (state.screen !== "login-only" || busy || !controller.promoteLoginOnlyAccount) return;
 		const currentAccount = state.account;
@@ -2869,6 +2923,39 @@
           </button>
         {/if}
       </div>
+      <!-- NFA sharing: hand a friend temporary web access, then revoke it. Only
+           shown when the backend offers it (login-only accounts). -->
+      {#if controller.shareNfaToken || controller.exportNfaToken || controller.breakNfaTokens}
+        <div class="steam-guard__grid" use:controllerSpatialNavigation>
+          {#if controller.shareNfaToken}
+            <button type="button" class="btnicontext" disabled={busy} on:click={shareNfa}>
+              <svg class="steam-guard__icon" viewBox={ICONS.globe.box} aria-hidden="true"><path d={ICONS.globe.path} /></svg>
+              Share temp login
+            </button>
+          {/if}
+          {#if controller.exportNfaToken}
+            <button type="button" class="btnicontext" disabled={busy} on:click={exportNfa}>
+              <svg class="steam-guard__icon" viewBox={ICONS.fileExport.box} aria-hidden="true"><path d={ICONS.fileExport.path} /></svg>
+              Export NFA token
+            </button>
+          {/if}
+          {#if controller.breakNfaTokens}
+            {#if nfaBreakConfirming}
+              <button type="button" class="btnicontext modal-danger" disabled={busy} on:click={breakNfa}>
+                Confirm break
+              </button>
+              <button type="button" class="btnicontext" disabled={busy} on:click={() => (nfaBreakConfirming = false)}>
+                {$t("SteamGuard_Cancel")}
+              </button>
+            {:else}
+              <button type="button" class="btnicontext" disabled={busy} on:click={() => (nfaBreakConfirming = true)}>
+                <svg class="steam-guard__icon" viewBox={ICONS.key.box} aria-hidden="true"><path d={ICONS.key.path} /></svg>
+                Break shared tokens
+              </button>
+            {/if}
+          {/if}
+        </div>
+      {/if}
       <!-- A session-only record holds the same tokens an authenticator does, so
            it browses identically. This is the one capability it does not lack -
            as long as the session is still one Steam accepts. -->
@@ -2966,6 +3053,13 @@
           <svg class="steam-guard__icon" viewBox={ICONS.fileExport.box} aria-hidden="true"><path d={ICONS.fileExport.path} /></svg>
           {$t("SteamGuard_Import_Title")}
         </button>
+        {#if controller.importNfaToken}
+          <!-- Import an account from a refresh token alone (non-full-access). -->
+          <button type="button" class="fancyLink steam-guard__link" disabled={busy} on:click={() => void controller.importNfaToken?.()}>
+            <svg class="steam-guard__icon" viewBox={ICONS.key.box} aria-hidden="true"><path d={ICONS.key.path} /></svg>
+            Import NFA token
+          </button>
+        {/if}
         <!-- The other way in that needs no account picked first: signing in
              names the account, the same way an maFile carries its own name. -->
         <button type="button" class="fancyLink steam-guard__link" disabled={busy} on:click={() => void showAddAccount()}>

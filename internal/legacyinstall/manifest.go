@@ -159,6 +159,8 @@ var legacyMarkers = []string{
 // installer drops in, and the last is a portable user data folder that can sit
 // beside the exe (platform.UserDataDirName).
 var keepNames = []string{
+	"UMBRELLADEV.exe",
+	"Uninstall UMBRELLADEV.exe",
 	"TcNo-Acc-Switcher.exe",
 	"OPEN_SOURCE_LICENSES.txt",
 	"Uninstall TcNo Account Switcher.exe",

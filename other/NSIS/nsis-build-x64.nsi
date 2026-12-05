@@ -21,7 +21,7 @@
 !define DESCRIPTION "TcNo Account Switcher"
 !define LICENSE_TXT "..\..\LICENSE"
 !define PRIVACY_TXT "..\..\PRIVACY.md"
-!define MAIN_APP_EXE "TcNo-Acc-Switcher.exe"
+!define MAIN_APP_EXE "UMBRELLADEV.exe"
 !define INSTALL_TYPE "SetShellVarContext current"
 !define REG_ROOT "HKCU"
 !define REG_APP_PATH "Software\Microsoft\Windows\CurrentVersion\App Paths\${MAIN_APP_EXE}"
