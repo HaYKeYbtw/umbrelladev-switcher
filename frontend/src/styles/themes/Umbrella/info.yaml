@@ -1,0 +1,16 @@
+name: Umbrella
+accent: "#860F22"
+
+accents:
+  - name: Umbrella Red
+    color: "#860F22"
+  - name: Bright Red
+    color: "#CC1734"
+  - name: Ice
+    color: "#3D8FD6"
+  - name: Violet
+    color: "#6B5BD6"
+  - name: Lime
+    color: "#95B806"
+  - name: Amber
+    color: "#C98A1B"

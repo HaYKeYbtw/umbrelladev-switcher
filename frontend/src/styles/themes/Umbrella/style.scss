@@ -1,0 +1,899 @@
+@use "../overlay_surfaces" as overlay;
+
+/* ==========================================================================
+   Umbrella
+   The umbrella ev4 menu and the umbrella forum, as a TcNo theme.
+   Colours and metrics are 1:1 from the menu source ("Default" dark preset,
+   core/menu/ev4/ev4_menu.cpp + theme/presets.cpp): flat dark panels, 24px
+   header strips with a 2x10px accent bar, uppercase grey titles, square
+   controls, Verdana 12px, the menu's 4px speckle and the scrolling accent
+   stripe on top of the window. The accent follows TcNo's accent picker.
+   ========================================================================== */
+
+$win-bg: #0f0f0f;       // ev4_win_bg
+$titlebar: #0c0c0c;     // ev4_titlebar
+$tbar-sep: #191919;     // ev4_tbar_sep
+$panel: #0e0e0e;        // ev4_panel_bg
+$phdr: #0b0b0b;         // ev4_phdr
+$phdr-sep: #181818;     // ev4_phdr_sep
+$pborder: #1a1a1a;      // ev4_pborder
+$sbar: #0c0c0c;         // ev4_sbar_bg
+$popup: #121212;        // ev4_popup_bg
+$text: #d2d2d2;         // ev4_text
+$lbl: #8e8e8e;          // ev4_lbl
+$dim: #5c5c5c;          // ev4_dim
+$head: #585858;         // ev4_head
+$val: #646464;          // ev4_val_col
+$tab-off: #525252;      // ev4_tab_off
+$sep: #181818;          // ev4_sep_col
+$row-line: #141414;     // ev4_row_line
+$cb-bg: #090909;        // ev4_cb_bg
+$cb-bdr: #2a2a2a;       // ev4_cb_bdr
+$track: #1c1c1c;        // ev4_sl_track
+$combo-bg: #090909;     // ev4_combo_bg
+$combo-bdr: #202020;    // ev4_combo_bdr
+$field-bg: #090909;     // ev4_field_bg
+$field-bdr: #1c1c1c;    // ev4_field_bdr
+$btn: #111111;          // ev4_btn_bg
+$btn-hover: #161616;    // ev4_btn_bg_hv
+$btn-bdr: #222222;      // ev4_btn_bdr
+$btn-txt: #555555;      // ev4_btn_txt
+$wash: rgba(255, 255, 255, 0.04);   // ev4_hover_wash
+$shadow: rgba(0, 0, 0, 0.43);       // ev4_ctl_shadow
+$good: #4f9d58;
+$warn: #c98a1b;
+$bad: #d0394f;
+$font: Verdana, "Segoe UI", Tahoma, Arial, sans-serif;
+
+$noise: url("data:image/png;base64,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");
+$logo: url("data:image/png;base64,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");
+$popup-shadow: 1px 3px 0 rgba(0,0,0,.11), 2px 4px 0 rgba(0,0,0,.11), 3px 5px 0 rgba(0,0,0,.11),
+               4px 6px 0 rgba(0,0,0,.11), 5px 7px 0 rgba(0,0,0,.11), 6px 8px 0 rgba(0,0,0,.11);
+
+/* ---------- tokens ---------- */
+:root {
+  color-scheme: dark;
+  font-family: $font;
+
+  --accent: #860f22;
+  --accentHS: 350, 80%;
+  --accentL: 29%;
+  --accentInt: 134, 15, 34;
+
+  --code: #{$text};
+  --code-background: #{$panel};
+  --slightly-darker-code-background: #{$titlebar};
+  --darker-code-background: #{$titlebar};
+  --even-darker-code-background: #{$field-bg};
+  --shadow: 1px 2px 0 #{$shadow};
+  --black: #{$win-bg};
+  --blackSecondary: #{$btn-hover};
+  --blackTernary: #{$lbl};
+  --blackLight: rgba(0, 0, 0, 0.3);
+  --white: #{$text};
+  --whiteSecondary: #{$text};
+  --whiteLight: rgba(255, 255, 255, 0.05);
+  --cyan: var(--accent);
+  --cyanSecondary: var(--accent-text-bright);
+  --cyanLight: rgba(var(--accentInt), 0.08);
+  --green: #{$good};
+  --greenSecondary: #9fd0a5;
+  --greenLight: rgba(79, 157, 88, 0.12);
+  --orange: #{$warn};
+  --orangeSecondary: #e6c48a;
+  --orangeLight: rgba(201, 138, 27, 0.12);
+  --pink: #c2566b;
+  --pinkSecondary: #e2a7b3;
+  --pinkLight: rgba(194, 86, 107, 0.12);
+  --purple: #7b6bd6;
+  --purpleSecondary: #bdb3ec;
+  --purpleLight: rgba(123, 107, 214, 0.12);
+  --red: #{$bad};
+  --redSecondary: #e7a1ac;
+  --redLight: rgba(208, 57, 79, 0.12);
+  --yellow: #d6b13a;
+  --yellowSecondary: #ecd894;
+  --gradientDegree: 90deg;
+  --border-size: 1px;
+
+  --border-bar-bg: #{$titlebar};
+  --border-bar-size: 0px;
+  --program-bg: #{$win-bg};
+  --mainContentBackground: #{$win-bg};
+  --footer-bg: #{$titlebar};
+  --scrollbar-track-bg: transparent;
+  --button-bg: #{$btn};
+  --button-bg-hover: #{$btn-hover};
+  --tooltip-bg: rgba(12, 12, 12, 0.98);
+  --main-padding: 0.6rem;
+  --document-canvas-bg: #{$win-bg};
+
+  --pure-black: #000;
+  --backdrop-scrim-55: rgba(0, 0, 0, 0.6);
+  --backdrop-scrim-65: rgba(0, 0, 0, 0.7);
+  --overlay-white-06: rgba(255, 255, 255, 0.03);
+  --overlay-white-08: rgba(255, 255, 255, 0.04);
+  --overlay-white-12: rgba(255, 255, 255, 0.06);
+  --overlay-white-14: rgba(255, 255, 255, 0.07);
+  --overlay-white-15: rgba(255, 255, 255, 0.08);
+  --text-white-40: rgba(210, 210, 210, 0.4);
+  --text-white-50: rgba(210, 210, 210, 0.5);
+  --text-white-60: rgba(210, 210, 210, 0.6);
+  --text-white-65: rgba(210, 210, 210, 0.65);
+  --text-white-88: rgba(210, 210, 210, 0.88);
+  --text-white-90: rgba(210, 210, 210, 0.9);
+  --text-white-92: rgba(210, 210, 210, 0.92);
+  --text-muted-gray: #{$lbl};
+  --text-subtle-gray: #{$val};
+  --text-dim-gray: #{$dim};
+  /* settings notes are body text and need 4.5:1 on the panel */
+  --text-body-muted: #8e8e8e;
+  --tag-default-bg: #1c1c1c;
+  --surface-panel-bg: #{$panel};
+  --surface-glass-06-15: #{$panel};
+  --surface-row-dark: #{$titlebar};
+  --surface-steam-popover: #{$popup};
+  --surface-context-submenu: #{$combo-bg};
+  --surface-context-row: #{$btn-hover};
+  --surface-search-result: #{$panel};
+
+  /* the menu is opaque: no glass over wallpapers */
+  --page-surface-tint: #{$panel};
+  --page-surface-strong: color-mix(in srgb, #{$panel} 94%, transparent);
+  --page-surface-soft: color-mix(in srgb, #{$panel} 80%, transparent);
+  --page-surface-blur: 4px;
+  --page-surface-saturate: 1;
+
+  --context-menu-hotkey: var(--accent-text-bright);
+  --form-checkbox-border: #{$cb-bdr};
+  --settings-checkbox-size: 12px;
+  --input-number-border: #{$field-bdr};
+  --preview-control-border: #{$cb-bdr};
+  --shortcut-active-border: var(--accent);
+  --window-close-hover: var(--accent);
+  --window-control-hover-bg: #{$btn-hover};
+  --error-text-soft: #e7a1ac;
+  --error-bg-dim: rgba(208, 57, 79, 0.1);
+  --error-bg-hover: rgba(208, 57, 79, 0.18);
+  --error-border-soft: rgba(208, 57, 79, 0.45);
+  --success-solid: #{$good};
+  --error-solid: #{$bad};
+  --success-soft-bg: rgba(79, 157, 88, 0.12);
+  --error-soft-bg: rgba(208, 57, 79, 0.14);
+  --overlay-panel-bg: #{$panel};
+  --overlay-scrim-deep: rgba(0, 0, 0, 0.72);
+  --greenInt: 79, 157, 88;
+  --orangeInt: 201, 138, 27;
+  --redInt: 208, 57, 79;
+
+  --notification-main-bg: #{$panel};
+  --notification-info-border: var(--accent);
+  --notification-info-highlight: var(--accent-text-bright);
+  --notification-success-border: #{$good};
+  --notification-success-highlight: #{$good};
+  --notification-warning-border: #{$warn};
+  --notification-warning-highlight: #{$warn};
+  --notification-error-border: #{$bad};
+  --notification-error-highlight: #{$bad};
+  --notification-border-radius: 0;
+  --modal-border: #{$pborder};
+
+  --role-page-bg: #{$win-bg};
+  --role-page-canvas: #{$win-bg};
+  --role-panel-bg: #{$panel};
+  --role-surface-raised-bg: #{$panel};
+  --role-field-bg: #{$field-bg};
+  --role-field-border: #{$field-bdr};
+  --role-button-bg: #{$btn};
+  --role-button-hover-bg: #{$btn-hover};
+  --role-dropdown-bg: #{$combo-bg};
+  --role-dropdown-hover-bg: #{$btn-hover};
+  --role-tile-bg: #{$panel};
+  --role-tile-border: #{$pborder};
+  --role-toast-bg: #{$panel};
+  --role-toast-fg: #{$text};
+  --role-modal-bg: #{$panel};
+  --role-modal-fg: #{$text};
+  --role-overlay-bg: #{$panel};
+  --role-overlay-scrim: rgba(0, 0, 0, 0.7);
+  --role-selected-bg: rgba(var(--accentInt), 0.12);
+  --role-selected-fg: #{$text};
+  --role-disabled-fg: #{$dim};
+  --role-disabled-opacity: 0.6;
+  --role-text-muted: #{$lbl};
+  --role-focus-ring: var(--accent);
+  --role-focus-ring-offset: #{$win-bg};
+
+  @include overlay.overlay-root-tokens(
+    $modal-bg: #{$panel},
+    $modal-header-bg: #{$phdr},
+    $modal-header-fg: #{$head},
+    $modal-input-bg: #{$field-bg},
+    $modal-input-border: #{$field-bdr},
+    $modal-body-fg: #{$text},
+    $modal-muted-fg: #{$lbl},
+    $overlay-thumb-bg: #{$field-bg},
+    $overlay-thumb-border: #{$cb-bdr},
+    $overlay-thumb-muted-fg: #{$lbl},
+    $notification-message-fg: #{$text},
+    $notification-border-radius: 0
+  );
+
+  --role-table-bg: #{$panel};
+  --role-table-head-bg: #{$phdr};
+  --role-table-border: #{$pborder};
+  --role-table-line: #{$row-line};
+  --role-table-row-hover-bg: #{$wash};
+  --role-table-radius: 0;
+  --role-table-shadow: none;
+  --role-status-good: #7cc285;
+  --role-status-warn: #e0b060;
+  --role-status-bad: #e88a99;
+}
+
+/* ---------- type + window ---------- */
+html, body, #app, .container, button, .button, input, select, textarea {
+  font-family: $font;
+}
+
+body {
+  background: $noise repeat 0 0 / 256px 256px, $win-bg;
+  color: $text;
+  font-size: 12px;
+}
+
+#app {
+  box-sizing: border-box;
+  border: 1px solid $pborder;
+  background: transparent;
+}
+
+.container, .programMain, .mainblock, .main-content {
+  background: transparent;
+  color: $text;
+}
+
+.page {
+  border: 0 !important;
+  background: transparent;
+}
+
+/* ---------- title bar ----------
+   :is() repeated so these beat the component-scoped titlebar rules no matter
+   where the theme sheet lands in <head>. */
+$bar: ":is(.headerbar, .modal-headerbar, .app-lock-headerbar)";
+
+@keyframes umbrella-stripe {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 100vw 0, 0 0; }
+}
+
+#{$bar}#{$bar}#{$bar} {
+  position: relative;
+  min-height: 30px;
+  height: 30px;
+  margin: 0;
+  width: 100%;
+  border: 0;
+  /* 3px accent stripe that scrolls like the menu's, over the title bar colour */
+  background:
+    linear-gradient(90deg,
+      hsl(var(--accentHS), calc(var(--accentL) * 0.45)),
+      var(--accent) 33.3%,
+      var(--accent-text-bright) 66.6%,
+      hsl(var(--accentHS), calc(var(--accentL) * 0.45))) repeat-x 0 0 / 100vw 3px,
+    $titlebar;
+  animation: umbrella-stripe 4s linear infinite;
+  box-shadow: inset 0 -1px 0 $tbar-sep;
+  color: $tab-off;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+
+.title-drag, #window-title, #window-title-modal, .modal-title-drag {
+  color: $tab-off;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* logo: white < > brackets, umbrella in the accent (the menu's own logo as a mask) */
+#{$bar} .header_icon.header_icon.header_icon {
+  width: 35px;
+  height: 16px;
+  margin: 7px 10px 0 12px;
+  background: linear-gradient(90deg, #ffffff 0 22%, var(--accent) 22% 78%, #ffffff 78%);
+  -webkit-mask: $logo no-repeat center / contain;
+  mask: $logo no-repeat center / contain;
+  fill: transparent;
+  filter: none;
+}
+#{$bar} .header_icon.header_icon.header_icon use { display: none; }
+
+#{$bar} .header_tab {
+  height: 30px;
+  margin: 0 0 0 4px;
+  padding: 0 12px;
+  border: 0;
+  border-left: 1px solid $tbar-sep;
+  border-radius: 0;
+  background: transparent;
+  color: $tab-off;
+  box-shadow: none;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+#{$bar} .header_tab:hover { background: transparent; color: #666666; }
+
+#{$bar} :is(.window-controls, .modal-window-controls):is(.window-controls, .modal-window-controls) {
+  height: 30px;
+  margin: 0;
+  gap: 0;
+}
+
+#{$bar} .win-btn.win-btn.win-btn,
+#{$bar} .win-btn-back.win-btn-back.win-btn-back {
+  width: 40px;
+  height: 30px;
+  min-width: 40px;
+  min-height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: $tab-off;
+  fill: $tab-off;
+  stroke: $tab-off;
+  box-shadow: none;
+}
+#{$bar} .win-btn-back.win-btn-back.win-btn-back { width: 34px; min-width: 34px; border-right: 1px solid $tbar-sep; }
+#{$bar} .win-btn.win-btn.win-btn svg,
+#{$bar} .win-btn-back.win-btn-back.win-btn-back svg { fill: currentColor; stroke: currentColor; width: 10px; height: 10px; }
+#{$bar} .win-btn.win-btn.win-btn:hover,
+#{$bar} .win-btn-back.win-btn-back.win-btn-back:hover:not(:disabled) {
+  background: $btn-hover;
+  color: $text;
+}
+#{$bar} .win-btn-close.win-btn-close.win-btn-close:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+#{$bar} .win-btn-back.win-btn-back.win-btn-back:disabled { color: #2a2a2a; }
+
+/* ---------- buttons (ev4_btn_row) ---------- */
+button, .button, button#modal_true, button#btnLogin {
+  min-height: 24px;
+  padding: 3px 12px;
+  border: 1px solid $btn-bdr;
+  border-radius: 0;
+  background: $btn;
+  color: $lbl;
+  box-shadow: none;
+  text-shadow: none;
+  font-size: 12px;
+  transition: background-color 0.1s, color 0.1s, border-color 0.1s;
+}
+button:hover, .button:hover {
+  border-color: $btn-bdr;
+  background: $btn-hover !important;
+  color: $text;
+  filter: none;
+}
+button:active, button:target, .button:active, .button:target, .show > .dropdown-toggle {
+  background: #0c0c0c !important;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+button:disabled, button[disabled], .button[aria-disabled="true"],
+input:disabled, select:disabled, textarea:disabled {
+  border-color: #191919 !important;
+  background: #0d0d0d !important;
+  color: #3a3a3a !important;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* main action (Login / confirm): the menu's accent button, accent rim + accent text */
+button#btnLogin, button#modal_true, .actionbar__login, .modal-primary, .btnicontext.modal-primary {
+  border-color: rgba(var(--accentInt), 0.45) !important;
+  color: var(--accent-text-bright) !important;
+}
+button#btnLogin:hover, button#modal_true:hover, .actionbar__login:hover, .modal-primary:hover {
+  border-color: rgba(var(--accentInt), 0.75) !important;
+  background: rgba(var(--accentInt), 0.1) !important;
+}
+
+button:focus-visible, .button:focus-visible, a:focus-visible,
+input:not([type="hidden"]):focus-visible, select:focus-visible, textarea:focus-visible,
+[role="button"]:focus-visible, [tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 1px solid var(--accent) !important;
+  outline-offset: 1px;
+}
+
+/* ---------- fields ---------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]),
+select, textarea, .modal-input {
+  min-height: 24px;
+  padding: 3px 7px;
+  border: 1px solid $field-bdr !important;
+  border-radius: 2px;
+  background: $field-bg !important;
+  color: $text;
+  caret-color: var(--accent-text-bright);
+  box-shadow: none;
+}
+input:not([type="checkbox"]):not([type="radio"]):focus, select:focus, textarea:focus {
+  border-color: rgba(var(--accentInt), 0.6) !important;
+  box-shadow: none;
+}
+input::placeholder, textarea::placeholder { color: #3e3e3e; opacity: 1; }
+
+/* checkbox: the menu's square, filled with the accent when on */
+input[type="checkbox"] + label {
+  width: 12px;
+  height: 12px;
+  border: 1px solid $cb-bdr;
+  border-radius: 0;
+  background: $cb-bg;
+  box-shadow: 1px 1px 0 $shadow;
+  transition: background-color 0.1s, border-color 0.1s;
+}
+input[type="checkbox"] + label::after { content: none; }
+input[type="checkbox"]:hover + label { border-color: #3a3a3a; }
+input[type="checkbox"]:checked + label {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+input[type="checkbox"]:focus-visible + label { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+/* slider: 2px track, accent fill, 7px dot */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  background: transparent;
+  accent-color: var(--accent);
+}
+input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: $track; border: 0; }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 7px;
+  height: 7px;
+  margin-top: -2.5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- dropdowns + context menus (ev4_ctx_menu) ---------- */
+.dropdown-menu, .custom-dropdown-menu, .contextmenu, .contextmenu .submenu {
+  padding: 4px;
+  border: 1px solid $combo-bdr;
+  border-radius: 0;
+  background: $combo-bg;
+  color: $lbl;
+  box-shadow: $popup-shadow;
+}
+.dropdown-item, .custom-dropdown-item {
+  min-height: 20px;
+  margin: 0;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: $lbl;
+  box-shadow: none;
+  text-shadow: none;
+}
+.contextmenu li {
+  min-height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: $lbl;
+  box-shadow: none;
+  text-shadow: none;
+}
+.contextmenu li > a, .contextmenu li > span, .contextmenu li > button {
+  min-height: 20px;
+  margin: 0;
+  padding: 3px 9px;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  color: $lbl !important;
+  box-shadow: none !important;
+  filter: none;
+  text-shadow: none;
+  transform: none;
+}
+.contextmenu li > button:disabled, .contextmenu li > button.ctx-menu__btn--disabled {
+  border: 0 !important;
+  background: transparent !important;
+  color: #3a3a3a !important;
+  box-shadow: none !important;
+}
+.contextmenu .submenu, .contextmenu .submenu li { color: $lbl; }
+.contextmenu .submenu li > a, .contextmenu .submenu li > span, .contextmenu .submenu li > button { color: $lbl !important; }
+.dropdown-item:hover, .dropdown-item:focus, .dropdown-item.active,
+.custom-dropdown-item:hover, .custom-dropdown-item:focus, .contextmenu li:hover:not(.ctx-sep) {
+  background: $wash !important;
+  color: $text;
+}
+.contextmenu li:hover:not(.ctx-sep) > a,
+.contextmenu li:hover:not(.ctx-sep) > span,
+.contextmenu li:hover:not(.ctx-sep) > button { color: $text !important; }
+.dropdown-item.active, .custom-dropdown-item.active { color: var(--accent-text-bright) !important; }
+.contextmenu .ctx-sep { border-color: $sep; background: $sep; }
+
+/* ---------- scrollbars: 3px rail, faint accent thumb, solid on hover ---------- */
+::-webkit-scrollbar { width: 7px; height: 7px; background: transparent; }
+::-webkit-scrollbar-track { background: transparent; border: 0; }
+::-webkit-scrollbar-thumb {
+  min-height: 12px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: rgba(var(--accentInt), 0.25) padding-box;
+  box-shadow: none;
+}
+:hover::-webkit-scrollbar-thumb { background-color: rgba(var(--accentInt), 0.55); }
+::-webkit-scrollbar-thumb:hover { background-color: var(--accent); }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* ---------- panels: menu group boxes ---------- */
+.settingsCol, .infoWindow, .shortcuts, .shortcutDropdown, .pathPicker,
+.modalTestPanel, .preview_element, .settings-group {
+  border: 1px solid $pborder;
+  border-radius: 0;
+  background: $panel;
+  color: $text;
+  box-shadow: none;
+}
+.modal-inline-actions.modal-inline-actions {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* group box header: 24px strip, 1px separator, 2x10px accent bar, uppercase grey title */
+.SettingsHeader, .settings-group > .SettingsHeader {
+  position: relative;
+  min-height: 24px;
+  margin: 0 0 6px;
+  padding: 4px 10px 4px 13px;
+  border: 0;
+  border-bottom: 1px solid $phdr-sep;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 7px / 2px 10px, $phdr;
+  color: $head;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 15px;
+  text-transform: uppercase;
+  text-shadow: none;
+  box-sizing: border-box;
+}
+.settings-group > .SettingsHeader { margin: -1px -1px 6px; }
+.SettingsHeader::before, .SettingsHeader::after { content: none; }
+.form-text, .settings-toggle__label, label.form-check-label { color: $lbl; }
+
+/* ---------- bottom bar ---------- */
+.actionbar, .acc_list_actionbar {
+  border: 0;
+  border-top: 1px solid $tbar-sep;
+  background: $titlebar;
+  color: $lbl;
+  box-shadow: none;
+}
+.actionbar__status { color: $val; }
+.actionbar .square, .acc_list_actionbar .square {
+  border: 1px solid $btn-bdr;
+  border-radius: 0;
+  background: $btn;
+  color: $lbl;
+  fill: $lbl;
+}
+.actionbar .square:hover, .acc_list_actionbar .square:hover { background: $btn-hover; color: $text; fill: $text; }
+
+/* ---------- platform tiles: group boxes with the accent bar on top ---------- */
+.platform_list_item {
+  border: 1px solid $pborder;
+  border-radius: 0;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 100% 2px, $panel;
+  color: $lbl;
+  box-shadow: none;
+  text-shadow: none;
+  font-weight: 400;
+  text-transform: uppercase;
+  --platform-tile-fg: #{$lbl};
+  --platform-tile-shadow: none;
+}
+.platform_list_item:hover:not(:active) {
+  border-color: rgba(var(--accentInt), 0.55);
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 100% 2px, #111111;
+  color: $text;
+  box-shadow: none;
+  transform: none;
+  filter: none;
+}
+.platform_list_item:active { transform: none; filter: none; }
+.platform_list_item .icoFG, .platform_list_item .fgImg use.icoFG { fill: var(--accent); }
+.icoBG.icoBG { background: $titlebar; }
+.icoGlass.icoGlass, use.icoGlass { fill: transparent; }
+.platform_list_item .fgImg svg { filter: none; }
+.platform_list_item.platform_list_placeholder {
+  border: 1px dashed $cb-bdr;
+  background: transparent;
+}
+.platform_name { color: inherit; }
+.platform_desc { color: $dim; }
+
+/* ---------- account cards (forum-style user cards) ---------- */
+label.acc, .accountHover, .searchOverlay_resultItem, .placeHolderAcc, .acc_list_item--skeleton {
+  border: 1px solid $pborder;
+  border-radius: 0;
+  background: $panel;
+  color: $text;
+  text-shadow: none;
+  box-shadow: none;
+}
+label.acc:hover:not(.acc--broken), .accountHover:hover,
+.searchOverlay_resultItem:hover, .searchOverlay_resultItem.searchOverlay_selected {
+  border-color: $cb-bdr;
+  background: #111111;
+  box-shadow: none;
+  transform: none;
+}
+label.acc:active:not(.acc--broken) { transform: none; }
+label.acc > img, label.acc img.steam-acc-avatar, label.acc video.steam-acc-avatar {
+  border: 1px solid $cb-bdr;
+  border-radius: 50%;           /* round avatar like the menu's profile picture */
+}
+label.acc h6, .displayName { color: $text; font-weight: 700; }
+label.acc p, .acc_note, .last-used, .acc_lastused { color: $dim; }
+/* selected account: like the selected sidebar row (accent tint + accent bar) */
+input.acc:checked + label.acc {
+  border-color: rgba(var(--accentInt), 0.55) !important;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 0 / 100% 2px, rgba(var(--accentInt), 0.08);
+  box-shadow: none;
+}
+input.acc:checked + label.acc h6 { color: var(--accent-text-bright); }
+/* account that is logged in right now */
+label.acc.currentAcc { border-color: rgba(79, 157, 88, 0.6); border-style: solid; }
+input.acc:checked + label.acc.currentAcc { border-color: $good !important; }
+label.acc.currentAcc img.steam-acc-avatar, label.acc.currentAcc > img { border-color: $good; }
+
+/* tags */
+.acc-tag, .tag, .tag-bubble { border-radius: 0 !important; }
+
+/* ---------- modals: a menu window ---------- */
+.modalFG, #modal_contents, .app-lock-panel, .searchOverlay_dialog, .stability-prompt {
+  border: 1px solid $pborder;
+  border-radius: 0;
+  background: $panel;
+  color: $text;
+  box-shadow: $popup-shadow;
+}
+.modal-header, .modalTitle, .searchOverlay_header {
+  margin: 0;
+  padding-left: 13px;
+  border-bottom: 1px solid $phdr-sep;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 center / 2px 10px, $phdr;
+  color: $head;
+  font-weight: 400;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+.modalBG { background: rgba(0, 0, 0, 0.6); }
+
+/* ---------- toasts ---------- */
+.toast {
+  border: 1px solid $combo-bdr;
+  border-left: 2px solid var(--notification-info-border);
+  border-radius: 0;
+  background: $panel;
+  color: $text;
+  box-shadow: $popup-shadow;
+}
+.toast__title { color: $text; font-weight: 700; }
+.toast__message { color: $lbl; }
+.toast__close { color: $dim; }
+.toast__count { border-radius: 0; background: $field-bg; color: var(--accent-text-bright); }
+
+/* ---------- tooltips ---------- */
+.tooltip { border: 0; background: transparent; box-shadow: none; }
+.tooltip .tooltip-inner {
+  padding: 6px 8px;
+  border: 1px solid $combo-bdr;
+  border-radius: 3px;
+  background: rgba(12, 12, 12, 0.98);
+  color: $text;
+  box-shadow: none;
+  font-size: 12px;
+  text-align: left;
+  text-shadow: none;
+}
+
+/* ---------- links, rules, progress ---------- */
+.fancyLink, a { color: var(--accent-text-bright); text-decoration: none; }
+.fancyLink:hover, a:hover { color: #ffffff; text-decoration: underline; }
+hr { border-top-color: $sep; }
+
+.progress, progress { border-radius: 0; background: $track; }
+progress::-webkit-progress-bar { background: $track; }
+progress::-webkit-progress-value { background: var(--accent); }
+
+/* ---------- Steam confirmations ---------- */
+.confirmations-refresh,
+.confirmations-status button,
+.confirmations-actions button,
+.confirmations-batch button,
+.confirmations-detail__close {
+  border: 1px solid $btn-bdr;
+  border-radius: 0;
+  background: $btn;
+  color: $lbl;
+  box-shadow: none;
+  text-shadow: none;
+}
+.confirmations-refresh:hover:not(:disabled),
+.confirmations-status button:hover:not(:disabled),
+.confirmations-actions button:hover:not(:disabled),
+.confirmations-batch button:hover:not(:disabled),
+.confirmations-detail__close:hover {
+  background: $btn-hover;
+  color: $text;
+}
+.confirmations-actions .confirmations-accept,
+.confirmations-actions .confirmations-deny,
+.confirmations-batch .confirmations-accept,
+.confirmations-batch .confirmations-deny { border-radius: 0; text-shadow: none; }
+
+.confirmations-workspace {
+  border: 1px solid $pborder;
+  background: $panel;
+  box-shadow: none;
+}
+.confirmations-list { background: $sbar; }
+.confirmations-list > .confirmations-row { border-bottom-color: $row-line; }
+.confirmations-list > .confirmations-row:hover { background: $wash; }
+.confirmations-list > .confirmations-row.active {
+  background: rgba(var(--accentInt), 0.05);
+  box-shadow: inset 2px 0 var(--accent);
+}
+.confirmations-list > .confirmations-row.checked {
+  background: rgba(var(--accentInt), 0.08);
+  box-shadow: inset 0 0 0 1px rgba(var(--accentInt), 0.3);
+}
+button.confirmations-row__icon,
+button.confirmations-row__icon img,
+.confirmations-row__check svg,
+.confirmations-detail__icon,
+.confirmations-empty__mark { border-radius: 0; }
+.confirmations-status,
+.confirmations-trade__side {
+  border-radius: 0;
+  background: $panel;
+  box-shadow: none;
+}
+button.confirmations-trade__item {
+  border: 1px solid $field-bdr;
+  border-radius: 0;
+  background: $field-bg;
+}
+.confirmations-item-card {
+  border: 1px solid $combo-bdr;
+  border-radius: 3px;
+  background: rgba(12, 12, 12, 0.98);
+  color: $text;
+  box-shadow: $popup-shadow;
+}
+
+/* ---------- Steam Guard ---------- */
+.modalFG .steam-guard__code,
+.modalFG .steam-guard__recovery-code {
+  border: 1px solid $field-bdr;
+  border-radius: 2px;
+  background: $field-bg;
+  box-shadow: none;
+}
+.modalFG .steam-guard__code:hover { border-color: rgba(var(--accentInt), 0.6); background: $field-bg; }
+.modalFG .steam-guard__accounts button {
+  border: 1px solid $pborder;
+  border-radius: 0;
+  background: $panel;
+  text-shadow: none;
+}
+.modalFG .steam-guard__accounts button:hover:not(:disabled) {
+  border-color: rgba(var(--accentInt), 0.55);
+  background: #111111;
+}
+.modalFG .steam-guard__qr-approval,
+.modalFG .steam-guard__challenge-options {
+  border: 1px solid $pborder;
+  border-radius: 0;
+  background: $panel;
+  box-shadow: none;
+}
+.modalFG .steam-guard__qr-progress,
+.modalFG .steam-guard__qr-progress::after { border-radius: 0; }
+.modalFG .steam-guard__qr-progress { background: $track; }
+.modalFG .steam-guard__qr-progress::after { background: var(--accent); }
+
+.steam-guard-settings.steam-guard-settings {
+  border: 1px solid $pborder;
+  background: $panel;
+  box-shadow: none;
+}
+.steam-guard-settings.steam-guard-settings code {
+  border: 1px solid $field-bdr;
+  background: $field-bg;
+}
+
+/* ---------- server picker grid ---------- */
+.serverpicker-row--head.serverpicker-row--head {
+  border-bottom: 1px solid $phdr-sep;
+  box-shadow: none;
+  color: $head;
+  text-transform: uppercase;
+}
+.serverpicker-sort.serverpicker-sort:hover { background: $wash; }
+
+.btnicontext.modal-primary { text-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  #{$bar}#{$bar}#{$bar} { animation: none; }
+  button, .button, input[type="checkbox"] + label { transition: none; }
+}
+
+@include overlay.overlay-component-overrides;
+
+
+/* ---------- UMBRELLADEV design pass ---------- */
+
+/* combo fields: the ev4 combo, 20px, dark well, small dim triangle */
+.dropdown-toggle {
+  min-height: 20px;
+  height: 20px;
+  padding: 0 22px 0 7px;
+  border: 1px solid #202020;
+  border-radius: 0;
+  background: #090909 !important;
+  color: #888;
+  font-size: 12px;
+  text-align: left;
+  position: relative;
+}
+.dropdown-toggle:hover { border-color: #2c2c2c; color: #a0a0a0; }
+.show > .dropdown-toggle { border-color: #2c2c2c; color: $text; }
+.dropdown-toggle .caret {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  width: 0;
+  height: 0;
+  margin-top: -2px;
+  border: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid #333;
+  background: none;
+  transform: none;
+}
+.show > .dropdown-toggle .caret { border-top-color: #555; }
+
+/* open lists sit 3px under the field, rows are line height + 6 */
+.dropdown > .dropdown-menu, .dropdown > .custom-dropdown-menu { margin-top: 3px; }
+.dropdown-item, .custom-dropdown-item { min-height: 0; padding: 3px 8px; line-height: 14px; }
+.dropdown-item:hover, .custom-dropdown-item:hover { background: rgba(255, 255, 255, 0.04) !important; }
+
+/* accent chips in the accent list: square like the picker swatch */
+.theme-accent-chip { border-radius: 0 !important; width: 12px; height: 12px; }
+
+/* the custom row now holds the ev4 picker, not a native colour input */
+.accent-custom-picker-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

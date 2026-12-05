@@ -1,0 +1,9 @@
+UMBRELLADEV Account Switcher
+
+This program is a modified version of TcNo Account Switcher,
+Copyright (C) TroubleChute (https://github.com/TCNOco/TcNo-Acc-Switcher),
+licensed under the GNU General Public License v3.0.
+
+Modified by haykeybtw, 2026: new interface and default theme, title bar tabs
+and search, accent colour picker, Steam Desktop Authenticator folder import,
+and updates from this repository.

@@ -1,0 +1,142 @@
+/* UMBRELLADEV branding and the ev4-style title bar (logo, platform tabs,
+   collapsible search). Theme-neutral: colours come from the active theme's
+   variables, so every theme keeps working; the Umbrella theme refines them. */
+
+/* Doubled class beats the components' scoped .header_icon sizes. */
+.umbrella-logo.umbrella-logo {
+  display: block;
+  flex: none;
+  width: 35px;
+  height: 16px;
+  fill: none;
+  margin: 0 12px;
+  /* white < > brackets, umbrella in the accent colour */
+  background: linear-gradient(90deg, #ffffff 0 22%, var(--accent) 22% 78%, #ffffff 78%);
+  -webkit-mask: url("/img/umbrella-logo-mask.png") no-repeat center / contain;
+  mask: url("/img/umbrella-logo-mask.png") no-repeat center / contain;
+}
+
+.umb-tabs {
+  --wails-draggable: no-drag;
+  -webkit-app-region: no-drag;
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.umb-tab {
+  --wails-draggable: no-drag;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 100%;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-dim-gray, #808080);
+  box-shadow: none;
+  font: inherit;
+  font-size: 12px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover { color: var(--text-muted-gray, #a0a0a0); background: transparent; }
+  &:focus { outline: none; }
+  &:focus-visible { outline: none; color: var(--whiteSecondary, #ffffff); }
+
+  &.is-active {
+    color: var(--accent-text-bright, var(--accent));
+    box-shadow: inset 0 -2px var(--accent);
+  }
+
+  .umb-tab__icon {
+    display: block;
+    flex: none;
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+  }
+  .umb-tab__icon--line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* ev4 search: a 20px square with the magnifier, slides out to 118px on click */
+.umb-search {
+  --wails-draggable: no-drag;
+  -webkit-app-region: no-drag;
+  position: relative;
+  flex: none;
+  width: 118px;
+  height: 20px;
+  margin-right: 8px;
+}
+.umb-search__box {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--role-field-border, #1c1c1c);
+  border-radius: 2px;
+  background: var(--role-field-bg, #090909);
+  cursor: pointer;
+  transition: width 0.2s cubic-bezier(0.45, 0, 0.55, 1);
+
+  &.is-open { width: 118px; cursor: text; }
+}
+.umb-search__input {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 18px !important;
+  min-height: 0 !important;
+  box-sizing: border-box;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--whiteSecondary, #ffffff);
+  font: inherit;
+  font-size: 12px;
+  opacity: 0;
+  outline: none;
+  box-shadow: none !important;
+  transition: opacity 0.15s;
+
+  .is-open & { padding-left: 7px !important; opacity: 1; }
+}
+.umb-search__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  color: var(--text-dim-gray, #808080);
+
+  svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .umb-search__box, .umb-search__input { transition: none; }
+}
+
+.umb-credit {
+  margin: 0 0 6px;
+  font-size: 11px;
+  color: var(--text-dim-gray, #808080);
+}
+
