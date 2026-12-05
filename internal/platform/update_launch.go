@@ -12,6 +12,7 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/updater"
 
 	"TcNo-Acc-Switcher/internal/appclient"
+	"TcNo-Acc-Switcher/internal/brand"
 	"TcNo-Acc-Switcher/internal/crashlog"
 	"TcNo-Acc-Switcher/internal/updatecheck"
 )
@@ -40,12 +41,12 @@ func emitAppUpdateAvailable(message string) {
 	if app == nil {
 		return
 	}
-	const downloadURL = "https://github.com/TCNOco/TcNo-Acc-Switcher/releases/latest"
+	const downloadURL = "https://github.com/" + brand.Repository + "/releases/latest"
 	_ = app.Event.Emit(AppUpdateAvailableEvent, UpdateAvailablePayload{
 		Message:     message,
 		DownloadURL: downloadURL,
 	})
-	NotifyNative("tcno-update-available", "TcNo Account Switcher", message, map[string]interface{}{
+	NotifyNative("tcno-update-available", "UMBRELLADEV", message, map[string]interface{}{
 		"type": "update-available",
 		"url":  downloadURL,
 	})
@@ -126,12 +127,12 @@ func EnableAutoRestartAfterUpdate(app *application.App) {
 	// finds a release does not download anything, and announcing one there
 	// tells users an update is being applied behind their back.
 	app.Event.On(updater.EventDownloadStarted, func(*application.CustomEvent) {
-		NotifyNative("tcno-update-downloading", "TcNo Account Switcher", "Downloading the update.", map[string]interface{}{
+		NotifyNative("tcno-update-downloading", "UMBRELLADEV", "Downloading the update.", map[string]interface{}{
 			"type": "update-downloading",
 		})
 	})
 	app.Event.On(updater.EventUpdateReady, func(*application.CustomEvent) {
-		NotifyNative("tcno-update-ready", "TcNo Account Switcher", "Update installed. Restarting TcNo Account Switcher.", map[string]interface{}{
+		NotifyNative("tcno-update-ready", "UMBRELLADEV", "Update installed. Restarting UMBRELLADEV.", map[string]interface{}{
 			"type": "update-ready",
 		})
 		go func() {

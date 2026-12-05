@@ -41,7 +41,7 @@ func SetHomeDesktopShortcut(create bool) error {
 	}
 	out := filepath.Join(dir, HomeDesktopShortcutName)
 	workDir := filepath.Dir(self)
-	desc := "TcNo Account Switcher — Home"
+	desc := "UMBRELLADEV — Home"
 	icon := self + ",0"
 	return WriteShortcutLnk(out, self, "", workDir, desc, icon, ShortcutAppUserModelID("home"))
 }

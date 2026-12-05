@@ -494,7 +494,7 @@ func (s *Service) SaveVaultBackupKey(code string) (string, error) {
 // outlive whatever the screen said when it was written.
 func backupKeyFileContents(code string) []byte {
 	var b strings.Builder
-	b.WriteString("TcNo Account Switcher Steam Guard backup key\n\n")
+	b.WriteString("UMBRELLADEV Steam Guard backup key\n\n")
 	b.WriteString("Anyone holding this key can open the Steam Guard vault it\n")
 	b.WriteString("belongs to. Store it away from this PC. Issuing a new backup\n")
 	b.WriteString("key replaces this one.\n\n")

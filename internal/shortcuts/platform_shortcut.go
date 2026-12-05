@@ -73,7 +73,7 @@ func CreatePlatformShortcut(platformKey string) (ShortcutResult, error) {
 	}
 
 	workDir := filepath.Dir(self)
-	desc := fmt.Sprintf("TcNo Account Switcher - %s", platformKey)
+	desc := fmt.Sprintf("UMBRELLADEV - %s", platformKey)
 	argv := platformKey
 	appID := winutil.ShortcutAppUserModelID("platform", platformKey)
 	if shortcutAlreadyMatches(outPath, self, argv, icon) {

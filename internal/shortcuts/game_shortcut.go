@@ -74,7 +74,7 @@ func CreateGameAccountShortcut(platformKey, uniqueID, accountDisplayName, accoun
 	icon := buildGameAccountShortcutIcon(platformKey, uniqueID, gameFileName)
 
 	workDir := filepath.Dir(self)
-	desc := fmt.Sprintf("TcNo Account Switcher - %s - %s", platformKey, title)
+	desc := fmt.Sprintf("UMBRELLADEV - %s - %s", platformKey, title)
 	appID := winutil.ShortcutAppUserModelID(platformKey, uniqueID, gameFileName)
 	if shortcutAlreadyMatches(outPath, self, argv, icon) {
 		return ShortcutResult{Path: outPath, AlreadyExisted: true}, nil

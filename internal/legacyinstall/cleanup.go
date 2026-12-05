@@ -66,7 +66,7 @@ func RunCleanupCommand(dir string) int {
 
 	fmt.Printf("Removed %d entries, freed %s\n", len(res.Removed), HumanBytes(res.Bytes))
 	if !res.Ok() {
-		fmt.Printf("%d entries could not be removed; close any old TcNo processes and try again\n", len(res.Failed))
+		fmt.Printf("%d entries could not be removed; close any old switcher processes and try again\n", len(res.Failed))
 		return 1
 	}
 	return 0

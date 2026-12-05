@@ -35,7 +35,7 @@ func RegisterProtocol(exePath string) error {
 	}
 	defer k.Close()
 
-	if err := k.SetStringValue("", "URL:TcNo Account Switcher"); err != nil {
+	if err := k.SetStringValue("", "URL:UMBRELLADEV"); err != nil {
 		return err
 	}
 	if err := k.SetStringValue("URL Protocol", ""); err != nil {

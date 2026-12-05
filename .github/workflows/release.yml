@@ -18,7 +18,8 @@ env:
   GOSUMDB: sum.golang.org
   GOTOOLCHAIN: auto
   WAILS3_VERSION: v3.1.0
-  CANONICAL_REPOSITORY: TCNOco/TcNo-Acc-Switcher
+  # UMBRELLADEV: releases run from whichever repo this is pushed to.
+  CANONICAL_REPOSITORY: ${{ github.repository }}
   SIGNPATH_ORGANIZATION_ID: a2a88c4e-72da-4d2c-925e-91f41aff9d77
   SIGNPATH_PROJECT_SLUG: TcNo-Acc-Switcher
   SIGNPATH_POLICY_SLUG: Release-Signing_
@@ -109,8 +110,14 @@ jobs:
           UPDATER_KEY: ${{ secrets.UPDATER_KEY }}
         run: |
           $missing = @()
+          # SignPath (Windows code signing) is optional in the fork: without
+          # it the exe and installer ship unsigned, but still carry the
+          # updater's own ed25519 signature.
           if ([string]::IsNullOrWhiteSpace($env:SIGNPATH_API_TOKEN)) {
-            $missing += 'SIGNPATH_API_TOKEN'
+            "SIGNPATH=false" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+            Write-Host 'No SIGNPATH_API_TOKEN: building without Windows code signing.'
+          } else {
+            "SIGNPATH=true" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           }
           if ([string]::IsNullOrWhiteSpace($env:UPDATER_KEY)) {
             $missing += 'UPDATER_KEY'
@@ -201,8 +208,16 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: Use unsigned executable (no SignPath)
+        if: env.SIGNPATH != 'true'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path signed-exe | Out-Null
+          Copy-Item -Force bin\TcNo-Acc-Switcher.exe signed-exe\TcNo-Acc-Switcher.exe
+
       - name: Sign executable with SignPath
         id: sign-exe
+        if: env.SIGNPATH == 'true'
         uses: signpath/github-action-submit-signing-request@v2
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -225,13 +240,21 @@ jobs:
         id: upload-unsigned-installer
         uses: actions/upload-artifact@v7
         with:
-          path: build/windows/nsis/TcNo Account Switcher Installer.exe
+          path: build/windows/nsis/UMBRELLADEV Installer.exe
           archive: false
           if-no-files-found: error
           retention-days: 7
 
+      - name: Use unsigned installer (no SignPath)
+        if: env.SIGNPATH != 'true'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path signed-installer | Out-Null
+          Copy-Item -Force "build\windows\nsis\UMBRELLADEV Installer.exe" "signed-installer\UMBRELLADEV Installer.exe"
+
       - name: Sign installer with SignPath
         id: sign-installer
+        if: env.SIGNPATH == 'true'
         uses: signpath/github-action-submit-signing-request@v2
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -246,7 +269,7 @@ jobs:
 
       - name: Verify release artifacts
         shell: pwsh
-        run: .\other\github-release.ps1 -Step VerifyReleaseArtifacts -SignedInstallerPath "$env:GITHUB_WORKSPACE\signed-installer\TcNo Account Switcher Installer.exe"
+        run: .\other\github-release.ps1 -Step VerifyReleaseArtifacts -SignedInstallerPath "$env:GITHUB_WORKSPACE\signed-installer\UMBRELLADEV Installer.exe"
 
       - name: Publish draft GitHub release
         uses: softprops/action-gh-release@v3
@@ -257,7 +280,7 @@ jobs:
           body: Release ${{ github.ref_name }}
           fail_on_unmatched_files: true
           files: |
-            signed-installer/TcNo Account Switcher Installer.exe
+            signed-installer/UMBRELLADEV Installer.exe
             bin/TcNo-Acc-Switcher.exe
             bin/TcNo-Acc-Switcher.exe.sig
             bin/TcNo-Acc-Switcher.7z

@@ -10,7 +10,7 @@
   import { pushToast } from "../../stores/toast";
   import { formatToastWithError } from "../../lib/formatWailsError";
 
-  const DISCORD_URL = "https://s.tcno.co/AccSwitcherDiscord";
+  const DISCORD_URL = "https://github.com/haykeybtw/umbrelladev-switcher/issues";
   const FEEDBACK_MAX_LENGTH = 2000;
 
   export let mode: "issue" | "suggestion" = "issue";

@@ -1,6 +1,5 @@
-;TcNo Account Switcher
-;Wesley Pyburn (TroubleChute)
-;https://github.com/TcNoco/TcNo-Acc-Switcher
+;UMBRELLADEV
+;https://github.com/haykeybtw/umbrelladev-switcher
 
 ;--------------------------------
 ;Defaults (override via -D on makensis command line)
@@ -31,22 +30,22 @@
 ;--------------------------------
 ;Variables
 
-!define APP_NAME "TcNo Account Switcher"
+!define APP_NAME "UMBRELLADEV"
 !define PRODUCT_EXECUTABLE "TcNo-Acc-Switcher.exe"
-!define LNK_NAME "TcNo Account Switcher.lnk"
-!define COMP_NAME "TroubleChute (Wesley Pyburn)"
-!define WEB_SITE "https://tcno.co"
-!define COPYRIGHT "TroubleChute (Wesley Pyburn) (C) 2026"
-!define DESCRIPTION "TcNo Account Switcher Installer"
+!define LNK_NAME "UMBRELLADEV.lnk"
+!define COMP_NAME "haykeybtw"
+!define WEB_SITE "https://github.com/haykeybtw/umbrelladev-switcher"
+!define COPYRIGHT "(C) 2026 haykeybtw, GPL-3.0"
+!define DESCRIPTION "UMBRELLADEV Installer"
 !define INSTALL_TYPE "SetShellVarContext current"
 !define REG_ROOT "HKCU"
 !define REG_APP_PATH "Software\Microsoft\Windows\CurrentVersion\App Paths\${PRODUCT_EXECUTABLE}"
-!define UNINSTALL_EXE "Uninstall TcNo Account Switcher.exe"
-!define UNINSTALL_LNK_NAME "Uninstall TcNo Account Switcher.lnk"
+!define UNINSTALL_EXE "Uninstall UMBRELLADEV.exe"
+!define UNINSTALL_LNK_NAME "Uninstall UMBRELLADEV.lnk"
 !define UNINST_PATH "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP_NAME}"
 
 !define REG_START_MENU "Start Menu Folder"
-!define SM_Folder "TcNo Account Switcher"
+!define SM_Folder "UMBRELLADEV"
 
 VIProductVersion  "${VERSION}"
 VIAddVersionKey "ProductName"  "${APP_NAME}"
@@ -58,8 +57,8 @@ VIAddVersionKey "FileVersion"  "${VERSION}"
 ;--------------------------------
 ;Version specific variables
 
-!define INSTALLER_NAME "TcNo Account Switcher Installer.exe"
-!define INSTALL_DIR "$PROGRAMFILES64\TcNo Account Switcher"
+!define INSTALLER_NAME "UMBRELLADEV Installer.exe"
+!define INSTALL_DIR "$PROGRAMFILES64\UMBRELLADEV"
 
 ;--------------------------------
 ;Build options
@@ -148,8 +147,8 @@ FunctionEnd
   !insertmacro MUI_PAGE_INSTFILES
 
   !define MUI_FINISHPAGE_NOAUTOCLOSE
-  !define MUI_FINISHPAGE_LINK "https://github.com/TCNOCo/TcNo-Acc-Switcher"
-  !define MUI_FINISHPAGE_LINK_LOCATION "https://github.com/TCNOCo/TcNo-Acc-Switcher"
+  !define MUI_FINISHPAGE_LINK "https://github.com/haykeybtw/umbrelladev-switcher"
+  !define MUI_FINISHPAGE_LINK_LOCATION "https://github.com/haykeybtw/umbrelladev-switcher"
 
 Function Finish
   ${If} $CheckLaunchState <> 0
@@ -375,7 +374,7 @@ Section "Main files" InstSec
 
   ;Create uninstaller
   WriteUninstaller "$INSTDIR\${UNINSTALL_EXE}"
-  WriteRegStr HKLM "${UNINST_PATH}" "DisplayName" "TcNo Account Switcher"
+  WriteRegStr HKLM "${UNINST_PATH}" "DisplayName" "UMBRELLADEV"
   WriteRegStr HKLM "${UNINST_PATH}" "DisplayVersion" "${DISPLAY_VERSION}"
   WriteRegStr HKLM "${UNINST_PATH}" "UninstallString" "$INSTDIR\${UNINSTALL_EXE}"
   WriteRegStr HKLM "${UNINST_PATH}" "InstallLocation" "$INSTDIR"
